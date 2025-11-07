@@ -74,31 +74,29 @@ function auth() {
 
 function limited() {
 
-    let limit = 3;
+    let attempts = 0;
+    let opened = false;
+    let password = "zahirbhai";
 
-    for (let i = 1; i <= limit; i++) {
-        let pswd = prompt("Enter your Password: ");
-
-        if (pswd === null) {
-            console.log("Cancelled!!!");
-            limit = 0;
-        } else if (pswd.trim() === "") {
-            console.log("Enter your password and then click OK.")
-        } else if (pswd.trim() === "Z@hir,786") {
-            console.log("Correct Password, Access granted!")
-            return;
-        } else {
-            console.log("Wrong Password")
+    let pass = prompt("Enter your password: ").trim();
+    if (pass === password) opened = true;
+    attempts++;
+    
+    
+    while (pass !== password) {
+        if (attempts === 3) {
+            console.error("Account Locked")
+            break;
         }
-
-        if (i < limit) {
-            console.log(`You have ${limit - i} attempts left!`)
-        } else {
-            console.log("Account locked")
-        }
+        pass = prompt("Enter your password: ").trim();
+        if (pass === password) opened = true;
+        attempts++;
     }
+
+    if (opened) console.log("Account Opened");
+
 }
-// limited()
+limited()
 
 // 12. Ask user for words until they type “stop”. Count how many times they typed “yes”
 // Loop until "stop" is typed. Count "yes".
