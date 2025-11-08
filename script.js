@@ -193,7 +193,7 @@ function pve() {
     let count = 0;
     for (let i = 1; i <= 5; i++) {
         let num = +prompt("Number: ");
-        if(num >= 0) count++;
+        if (num >= 0) count++;
     }
     console.log(count);
 }
@@ -203,3 +203,23 @@ function pve() {
 // Start with ₹1000 balance. Ask withdrawal amount 3 times.
 // If enough balance → deduct
 // Else → print “Insufficient balance”
+
+function atm() {
+    count = 0;
+    let balance = 1000;
+
+    while (count !== 3 && balance !== 0) {
+        let withdrawal = +prompt("Withdrawal amount: ");
+        if (withdrawal < 0) console.error("amount can't be in negative!");
+        else {
+            if (withdrawal > balance) console.error("Insufficient balance");
+            else if (withdrawal <= balance) {
+                balance -= withdrawal;
+                console.log(`withdrawal: ${withdrawal}`);
+            }
+            console.log(`balance: ${balance}`);
+        }
+        count++;
+    }
+}
+atm()
