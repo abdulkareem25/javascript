@@ -81,8 +81,8 @@ function limited() {
     let pass = prompt("Enter your password: ").trim();
     if (pass === password) opened = true;
     attempts++;
-    
-    
+
+
     while (pass !== password) {
         if (attempts === 3) {
             console.error("Account Locked")
@@ -96,7 +96,7 @@ function limited() {
     if (opened) console.log("Account Opened");
 
 }
-limited()
+// limited()
 
 // 12. Ask user for words until they type “stop”. Count how many times they typed “yes”
 // Loop until "stop" is typed. Count "yes".
@@ -107,16 +107,11 @@ function yes() {
 
     while (word !== null) {
         word = word.trim();
-        if (word === "") {
-            console.log("please enter some words")
-        } else {
-            if (word === "stop") {
-                console.log("loop is stoped.");
-                return;
-            } else if (word === "yes") {
-                count++;
-                console.log(`yes is typed ${count} ${count === 1 ? "time" : "times"}.`)
-            }
+        if (word === "stop") {
+            console.log(`yes is typed ${count} ${count === 1 ? "time" : "times"}.`)
+            return;
+        } else if (word === "yes") {
+            count++;
         }
         word = prompt("Enter any word, if you want to stop then enter stop.");
     }
@@ -166,7 +161,17 @@ function stopEven() {
 // 16. Print numbers between two user inputs
 // Input start and end using prompt() → print all between.
 
+function btn() {
+    let start = +prompt("Start: ");
+    let end = +prompt("End: ");
 
+    if (start > end) console.error("End must be bigger!")
+
+    for (let i = start; i <= end; i++) {
+        console.log(i);
+    }
+}
+// btn()
 
 // 17. Print only first 3 odd numbers from 1 to 20
 // Use loop. Stop with break after 3 odd prints.
@@ -184,7 +189,15 @@ function print3Odd() {
 // 18. Ask user 5 numbers. Count how many are positive
 // Use loop + condition + counter.
 
-
+function pve() {
+    let count = 0;
+    for (let i = 1; i <= 5; i++) {
+        let num = +prompt("Number: ");
+        if(num >= 0) count++;
+    }
+    console.log(count);
+}
+// pve()
 
 // 19. ATM Simulator – Allow 3 withdrawals
 // Start with ₹1000 balance. Ask withdrawal amount 3 times.
